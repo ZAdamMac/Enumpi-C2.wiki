@@ -13,7 +13,10 @@ The `Control` Endpoint is the primary C2 endpoint and has the following methods:
 The control endpoint should require OAUTH authentication in order to identify specific sensor devices, and should be able to issue device-specific commands. There'll also need to be a standard for what the C2 envelope actually looks like.
 
 ## Authenticate
-This endpoint should be used to get a daily OAUTH token when needed. Research needed on how the methods for this should be constructed. Token expiration dates should be server-side configurable (and be part of the configuration packet).
+This endpoint should be used to get an expiring token for future requests. It's a custom implementation and may be subject to revision over time as security flaws become obvious.
+- **GET** - request a challenge from the server, which is used as part of the authentication process.
+- **PUT** - submit a completed challenge - this is based on a few factors, including the original challenge. Returns a JWT consisting of a token string and the expiry date for the token (so that the sensor would know to request a new one).
+- **DELETE** - deauthenticate a token. A well-behaved dispatcher should do this on its own.
 
 ## Config
 This is an authenticated endpoint that pulls over any necessary configuration information for a sensor device on this server's network. Without authentication will return a path to the auth endpoint. With authentication, return all endpoints and any other config state needed. This path should either be not-configurable, or the Sensor will need a way to have its location pre-set.
@@ -36,7 +39,7 @@ A basic auth portal used to gate the rest of the functions here.
 - *GET* from an authenticated admin account, list all accounts and their parameters.
 
 ## Sensor Management
-- *PUT* grant the server-side authentication for a sensor to be allowed to authenticate in, and set some details for management as necesary.
+- *PUT* grant the server-side authentication for a sensor to be allowed to authenticate in, and set some details for management as necessary.
 - *PATCH* change parameters about the sensor in question
 - *DELETE* remove a sensor from the network's list of included devices. Also revokes any permissions for the sensor.
 - *GET* list all sensors and their metrics.
