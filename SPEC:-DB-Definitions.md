@@ -57,7 +57,7 @@ This table holds all commands issued past and present against devices in the swa
 |column|type|description|
 |---|---|---|
 |file_id|CHAR(36)| UUID for this file.
-|client_id|CHAR(36) | UUID for the client that originated the file
+|client_id|CHAR(36) | UUID for the client that originated the file, or to which it is destined.
 |filename|VARCHAR| The reported name of the file
 |path|VARCHAR| Path on Disk
 
@@ -81,6 +81,7 @@ This table manages user data (including auth capabilities and access level)
 |fname|NVARCHAR|Variable-length string granting a user's first name - unicode capable|
 |lname|NVARCHAR|Variable-length string granting a user's last name - unicode capable|
 |passwd|BLOB|BCrypt-Salted hash of the user's password (creates maximum length limitation)|
+|email|VARCHAR|An email address, used for sending off password reset emails.
 |force_reset|BIT| If 1, the user should be forced to reset their password on the next successful login.
 |bypass|VARCHAR|Bypass token used for password resets.
 |bypass_expiry|TIMESTAMP|Timestamp at which the bypass token should reset. This should be very short lived - 24 hours perhaps.|
