@@ -6,19 +6,19 @@ This document broadly describes the tables of this database, in no particular or
 This table contains all the necessary information to populate the command builder UI, and ultimately defines (from the server side) which enumpi commands will be available on this C2.
 
 |column|type|description|
-|action|VARCHAR| A unique string (ideally human readable) acting as the command word.
-|description|VARCHAR| A special string for printing in the UI that explains the command.
-|dummy_command|VARCHAR| The serialised JSON object of the command, used as a template to populate the command.
+|action|VARCHAR| A unique string (ideally human readable) acting as the command word.|
+|description|VARCHAR| A special string for printing in the UI that explains the command.|
+|dummy_command|VARCHAR| The serialised JSON object of the command, used as a template to populate the command.|
 
 # TABLE clients
 This table contains basic descriptive information about registered clients, used for populating the UI, and potentially also for reports.
 
 |column|type|description|
-|client_id|Char(36)| **Primary Key** - UUID corresponding to the client ID of the client.
+|client_id|Char(36)| **Primary Key** - UUID corresponding to the client ID of the client.|
 |common_name|VARCHAR| Common (human-readible) name for a given sensor device.|
 |placement|VARCHAR| Location of the device.|
-|Description|VARCHAR| Space for a blurb regarding the disposition, role, etc of this specific sensor.
-|user_id|INT| **foreign key** - users.user_id corresponding to the user who added the client to the system. 
+|Description|VARCHAR| Space for a blurb regarding the disposition, role, etc of this specific sensor.|
+|user_id|INT| **foreign key** - users.user_id corresponding to the user who added the client to the system. |
 
 
 # TABLE client_grants
@@ -50,6 +50,8 @@ This table holds all commands issued past and present against devices in the swa
 |msg_id|CHAR(36)| Foreign key to `messages.msg_id`, for the response.
 
 # TABLE Files
+Table for managing the overall placement of files on the server. Only files which are visible in this table can be added or removed.
+
 |column|type|description|
 |file_id|CHAR(36)| UUID for this file.
 |client_id|CHAR(36) | UUID for the client that originated the file
@@ -66,6 +68,7 @@ The messages table contains any messages sent by the client to the server, inclu
 
 # TABLE users
 This table manages user data (including auth capabilities and access level)
+
 |column|type|description|
 |user_id| CHAR(36)| UUID corresponding to a given user. **PRMARY**
 |username|VARCHAR| Variable-length string granting a user's name.|
