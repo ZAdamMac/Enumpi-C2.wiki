@@ -73,6 +73,7 @@ The messages table contains any messages sent by the client to the server, inclu
 
 # TABLE users
 This table manages user data (including auth capabilities and access level)
+
 |column|type|description|
 |---|---|---|
 |user_id| CHAR(36)| UUID corresponding to a given user. **PRMARY**
