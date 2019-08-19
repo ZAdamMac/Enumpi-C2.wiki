@@ -14,8 +14,8 @@ The control endpoint should require OAUTH authentication in order to identify sp
 
 ## Authenticate
 This endpoint should be used to get an expiring token for future requests. It's a custom implementation and may be subject to revision over time as security flaws become obvious.
-- **GET** - request a challenge from the server, which is used as part of the authentication process.
-- **PUT** - submit a completed challenge - this is based on a few factors, including the original challenge. Returns a JWT consisting of a token string and the expiry date for the token (so that the sensor would know to request a new one).
+- **GET** - present a reset token to get an active bearer token.
+- **PUT** - submit the initial authentication details to get a bearer and reset token.
 - **DELETE** - deauthenticate a token. A well-behaved dispatcher should do this on its own.
 
 ## Config
@@ -29,6 +29,7 @@ This endpoint should require both authentication and a valid transfer request (s
 
 # UI API Endpoints
 *Optionally, these endpoints could be made to be available from localhost only (to help with the masking function in the release version*
+
 ## Authenticate User
 A basic auth portal used to gate the rest of the functions here.
 
