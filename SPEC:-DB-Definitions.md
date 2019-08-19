@@ -6,6 +6,7 @@ This document broadly describes the tables of this database, in no particular or
 This table contains all the necessary information to populate the command builder UI, and ultimately defines (from the server side) which enumpi commands will be available on this C2.
 
 |column|type|description|
+|---|---|---|
 |action|VARCHAR| A unique string (ideally human readable) acting as the command word.|
 |description|VARCHAR| A special string for printing in the UI that explains the command.|
 |dummy_command|VARCHAR| The serialised JSON object of the command, used as a template to populate the command.|
@@ -14,6 +15,7 @@ This table contains all the necessary information to populate the command builde
 This table contains basic descriptive information about registered clients, used for populating the UI, and potentially also for reports.
 
 |column|type|description|
+|---|---|---|
 |client_id|Char(36)| **Primary Key** - UUID corresponding to the client ID of the client.|
 |common_name|VARCHAR| Common (human-readible) name for a given sensor device.|
 |placement|VARCHAR| Location of the device.|
@@ -25,6 +27,7 @@ This table contains basic descriptive information about registered clients, used
 This table contains the necessary information to process a client token grant, whether initially or for refresh. It also manages bearer tokens.
 
 |column|type|description|
+|---|---|---|
 |grant_id|INT AUTO_INCREMENT| **Primary** - An incremental Primary Key for the table|
 |client_id|CHAR(36)| **Foreign Key (clients)** - the client to which this key corresponds. Should be a UUID|
 |device_code|BLOB| BCrypt-Salted device code hash, used for initial authentication|
@@ -38,6 +41,7 @@ This table contains the necessary information to process a client token grant, w
 This table holds all commands issued past and present against devices in the swarm. One command is entered per row, but multiple commands may be delivered in a given C2 interrogation.
 
 |column|type|description|
+|---|---|---|
 |command_id|CHAR(36)|*PRIMARY* serial command ID.
 |client_id|CHAR(36)| *FOREIGN* key relating to the `clients` table, denotes which client should receive this command.
 |command|VARCHAR|Command string, taken from the valid commands. Foreign key to the `actions` table where those are defined.|
@@ -51,6 +55,7 @@ This table holds all commands issued past and present against devices in the swa
 
 # TABLE Files
 |column|type|description|
+|---|---|---|
 |file_id|CHAR(36)| UUID for this file.
 |client_id|CHAR(36) | UUID for the client that originated the file
 |filename|VARCHAR| The reported name of the file
@@ -60,13 +65,16 @@ This table holds all commands issued past and present against devices in the swa
 The messages table contains any messages sent by the client to the server, including command responses or alerts.
 
 |column|type|description|
+|---|---|---|
 |msg_id|CHAR(36)|UUID for the message. **PRIMARY**
 |read|BIT|Flag indicating if the message has been read.
 |body|NVARCHAR| Body of the returning message from the client.
+|time|TIMESTAMP| Timestamp of the moment the message was received.
 
 # TABLE users
 This table manages user data (including auth capabilities and access level)
 |column|type|description|
+|---|---|---|
 |user_id| CHAR(36)| UUID corresponding to a given user. **PRMARY**
 |username|VARCHAR| Variable-length string granting a user's name.|
 |fname|NVARCHAR|Variable-length string granting a user's first name - unicode capable|
@@ -82,8 +90,9 @@ This table manages user data (including auth capabilities and access level)
 |Access|TINYINT|User access level. The number is parsed out bitwise  to get the state of various permission levels, see below.|
 
 ## Understanding User Access Levels:
-First Bit - The user can access the site.
-Second Bit - The user can interrogate the reporting API.
-Third Bit - The user can issue client commands.
-Fourth Bit - the user can issue client grants
-Fifth Bit - The user can add and remove users.
+
+- First Bit - The user can access the site.
+- Second Bit - The user can interrogate the reporting API.
+- Third Bit - The user can issue client commands.
+- Fourth Bit - the user can issue client grants
+- Fifth Bit - The user can add and remove users.
