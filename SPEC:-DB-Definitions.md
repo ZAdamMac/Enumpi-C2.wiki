@@ -42,6 +42,8 @@ This table holds all commands issued past and present against devices in the swa
 |client_id|CHAR(36)| *FOREIGN* key relating to the `clients` table, denotes which client should receive this command.
 |command|VARCHAR|Command string, taken from the valid commands. Foreign key to the `actions` table where those are defined.|
 |json_cmd|JSON| The JSON object containing this exact instance of the command and all its corresponding arguments|
+|interval|CHAR| ISO interval string.
+|time_next|TIMESTAMP| The next time the command should run (gets incremented by interval, if recurring)|
 |time_logged|TIMESTAMP| The time at which the command was registered.
 |time_sent|TIMESTAMP| The time at which the command in question was sent to the client.
 |time_acknowledged|TIMESTAMP|The time at which the client posted back a result from the command.
