@@ -50,8 +50,6 @@ This table holds all commands issued past and present against devices in the swa
 |msg_id|CHAR(36)| Foreign key to `messages.msg_id`, for the response.
 
 # TABLE Files
-Table for managing the overall placement of files on the server. Only files which are visible in this table can be added or removed.
-
 |column|type|description|
 |file_id|CHAR(36)| UUID for this file.
 |client_id|CHAR(36) | UUID for the client that originated the file
@@ -68,7 +66,6 @@ The messages table contains any messages sent by the client to the server, inclu
 
 # TABLE users
 This table manages user data (including auth capabilities and access level)
-
 |column|type|description|
 |user_id| CHAR(36)| UUID corresponding to a given user. **PRMARY**
 |username|VARCHAR| Variable-length string granting a user's name.|
