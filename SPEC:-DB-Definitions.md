@@ -9,7 +9,7 @@ This table contains all the necessary information to populate the command builde
 |---|---|---|
 |action|VARCHAR| A unique string (ideally human readable) acting as the command word.|
 |description|VARCHAR| A special string for printing in the UI that explains the command.|
-|dummy_command|VARCHAR| The serialised JSON object of the command, used as a template to populate the command.|
+|dummy_command|JSON| The JSON object of the command, used as a template to populate the command.|
 
 # TABLE clients
 This table contains basic descriptive information about registered clients, used for populating the UI, and potentially also for reports.
